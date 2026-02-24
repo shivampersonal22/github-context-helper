@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub Context Guide",
+  "version": "1.0.0",
+  "description": "Live contextual helper for GitHub with beginner-friendly explanations",
+  "author": "Your Name",
+  "homepage_url": "https://github.com/yourusername/github-context-helper",
+  
+  "icons": {
+    "48": "icons/icon-48.svg",
+    "96": "icons/icon-96.svg"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["*://github.com/*", "*://*.github.com/*"],
+      "js": ["content_scripts/github-helper.js"],
+      "css": ["content_scripts/github-helper.css"],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+
+  "host_permissions": [
+    "*://github.com/*",
+    "*://*.github.com/*"
+  ],
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "github-context-helper@example.com",
+      "strict_min_version": "109.0"
+    }
+  },
+
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  }
+}
